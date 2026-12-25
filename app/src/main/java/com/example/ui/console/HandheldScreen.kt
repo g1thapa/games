@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,8 +36,15 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -169,6 +177,8 @@ private fun ConsoleBody(
 ) {
     val shell = LocalShellPalette.current
     val lcd = LocalLcdPalette.current
+    val uriHandler = LocalUriHandler.current
+    val footerUrl = stringResource(R.string.console_footer_url)
     val currentHighScore = state.bestScoresByGame[state.selectedGame.code] ?: 0
     val displayHighScore = maxOf(currentHighScore, state.snapshot.score)
 
@@ -294,14 +304,42 @@ private fun ConsoleBody(
 
             Spacer(modifier = Modifier.height(6.dp))
 
+            val footerPrefix = stringResource(R.string.console_footer_prefix)
+            val companyName = stringResource(R.string.console_company_name)
             Text(
-                text = stringResource(R.string.console_footer_credit),
-                fontFamily = ChakraPetchFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 10.sp,
-                letterSpacing = 0.8.sp,
-                color = shell.labelColor.copy(alpha = 0.72f),
+                text = buildAnnotatedString {
+                    withStyle(
+                        SpanStyle(
+                            fontFamily = ChakraPetchFontFamily,
+                            fontWeight = FontWeight.Medium,
+                            fontSize = 10.sp,
+                            letterSpacing = 0.5.sp,
+                            color = shell.labelColor.copy(alpha = 0.78f),
+                        )
+                    ) {
+                        append("$footerPrefix ")
+                    }
+                    withStyle(
+                        SpanStyle(
+                            fontFamily = ChakraPetchFontFamily,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp,
+                            letterSpacing = 0.6.sp,
+                            color = shell.labelColor,
+                            textDecoration = TextDecoration.Underline,
+                        )
+                    ) {
+                        append(companyName)
+                    }
+                },
                 maxLines = 1,
+                modifier = Modifier
+                    .minimumInteractiveComponentSize()
+                    .testTag("footer_credit_link")
+                    .clickable(role = Role.Button) {
+                        runCatching { uriHandler.openUri(footerUrl) }
+                    }
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
             )
         }
     }
