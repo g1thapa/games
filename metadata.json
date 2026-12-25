@@ -1,0 +1,6 @@
+{
+  "name": "Brick 9999",
+  "description": "A nostalgic 9999-in-1 retro LCD brick game handheld console featuring Tetris, Tank, Racing, Snake, Breakout, and Shooter with synthesized chiptune sound and multiple shell colors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
