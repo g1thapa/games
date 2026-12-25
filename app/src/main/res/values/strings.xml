@@ -35,4 +35,5 @@
     <string name="cd_sound">Sound mute or unmute button</string>
     <string name="cd_reset">Reset game button</string>
     <string name="cd_menu">Open console menu, colors, and high scores</string>
+    <string name="console_footer_credit">Game By:Moon Shine Technology</string>
 </resources>

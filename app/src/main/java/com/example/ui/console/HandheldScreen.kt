@@ -291,6 +291,18 @@ private fun ConsoleBody(
                     onInput = onInput,
                 )
             }
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text(
+                text = stringResource(R.string.console_footer_credit),
+                fontFamily = ChakraPetchFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 10.sp,
+                letterSpacing = 0.8.sp,
+                color = shell.labelColor.copy(alpha = 0.72f),
+                maxLines = 1,
+            )
         }
     }
 }
